@@ -1,5 +1,6 @@
 # Copyright 2020 Camptocamp SA (http://www.camptocamp.com)
 # Copyright 2024 ACSONE SA/NV (http://www.acsone.eu)
+# Copyright 2026 Michael Tietz (MT Software) <mtietz@mt-software.de>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 from odoo import _, api, exceptions, fields, models
 from odoo.tools.safe_eval import test_python_expr
@@ -310,6 +311,14 @@ class ShopfloorMenu(models.Model):
     move_line_processing_sort_order_custom_code = fields.Text(
         default=CUSTOM_CODE_DEFAULT,
         help="Python code to sort processing move lines.",
+    )
+
+    jump_to_zone_picking_unload_all_menu_id = fields.Many2one(
+        comodel_name="shopfloor.menu", string="Jump after Unload All"
+    )
+    jump_to_single_pack_transfer_validate_menu_id = fields.Many2one(
+        comodel_name="shopfloor.menu",
+        string="Jump after Validate",
     )
 
     @api.onchange("unload_package_at_destination")
@@ -660,3 +669,6 @@ class ShopfloorMenu(models.Model):
             )
             if msg:
                 raise exceptions.ValidationError(msg)
+
+    def _get_allowed_companies(self):
+        return self.picking_type_ids.company_id

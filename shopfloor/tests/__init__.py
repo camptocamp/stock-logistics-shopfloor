@@ -1,5 +1,6 @@
 from . import test_menu_counters
 from . import test_menu_contrains
+from . import test_menu_company
 from . import test_openapi
 from . import test_actions_change_package_lot
 from . import test_actions_data
@@ -12,6 +13,7 @@ from . import test_actions_inventory
 
 from . import test_single_pack_transfer
 from . import test_single_pack_transfer_putaway
+from . import test_single_pack_transfer_jump_to_menu
 from . import test_cluster_picking_base
 from . import test_cluster_picking_batch
 from . import test_cluster_picking_select
@@ -62,6 +64,7 @@ from . import test_location_content_transfer_get_work
 from . import test_location_content_transfer_set_destination_all
 from . import test_location_content_transfer_scan_location
 from . import test_location_content_transfer_single
+from . import test_location_content_transfer_set_destination_as_package
 from . import test_location_content_transfer_set_destination_package_or_line
 from . import test_location_content_transfer_putaway
 from . import test_location_content_transfer_mix
@@ -83,6 +86,7 @@ from . import test_zone_picking_unload_single
 from . import test_zone_picking_unload_all
 from . import test_zone_picking_unload_set_destination
 from . import test_zone_picking_require_destination_package
+from . import test_zone_picking_jump_to_menu
 from . import test_misc
 from . import test_move_action_assign
 from . import test_scan_anything
